@@ -75,7 +75,7 @@
         <strong style="font-size:1.05rem">Get 1 Free Full Odoo Maintenance SLA &amp; PM Report Instantly</strong><br>
         <span style="color:var(--muted);font-size:.86rem">Auto-triages your work orders below (or sample log) into a prioritized dispatch &amp; PM report in ~5s, or unlock continuous triage ($199/mo).</span>
       </div>
-      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N120/order?utm_source=gh-odoo-maintenance-mcp&amp;utm_medium=top_express" onsubmit="var r=document.getElementById('reqs'),ru=document.getElementById('rules');if(r)this.requests.value=r.value;if(ru)this.rules.value=ru.value;try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N120/order?utm_source='+encodeURIComponent(us)+'&utm_medium=top_express';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta');" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N120/order?utm_source=gh-odoo-maintenance-mcp&amp;utm_medium=top_express" onsubmit="var r=document.getElementById('reqs'),ru=document.getElementById('rules');if(r)this.requests.value=(window.formatN120Requests?window.formatN120Requests(r.value):r.value);if(ru)this.rules.value=ru.value;try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N120/order?utm_source='+encodeURIComponent(us)+'&utm_medium=top_express';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta');" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <input type="hidden" name="lang" value="en">
         <input type="hidden" name="consent" value="on">
         <div class="hp"><input type="hidden" name="website" value=""></div>
@@ -118,14 +118,15 @@ P3 (Preventive / Minor): SLA 48h, batch into next PM window</textarea>
     </div>
 
     <div class="va-res-top-cta" style="margin:14px 0 8px;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,#064e3b,#0f2922);border:1px solid #16a34a;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
-      <div style="flex:1;min-width:220px"><strong style="color:#ecfdf5;font-size:.96rem">Instant Full Odoo Maintenance SLA &amp; PM HTML Report — No Email Required</strong><div style="color:#a7f3d0;font-size:.82rem">1-Tap free delivery in &lt;60s using your work orders below.</div></div>
-      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N120/order?utm_source=gh-odoo-maintenance-mcp&amp;utm_medium=result_top_1tap" onsubmit="var r=document.getElementById('reqs'),ru=document.getElementById('rules');if(r)this.requests.value=r.value;if(ru)this.rules.value=ru.value;try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N120/order?utm_source='+encodeURIComponent(us)+'&utm_medium=result_top_1tap';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta_click');" style="margin:0">
+      <div style="flex:1;min-width:220px"><strong style="color:#ecfdf5;font-size:.96rem">Instant Full Odoo Maintenance SLA &amp; PM HTML Report — No Email Required</strong><div style="color:#a7f3d0;font-size:.82rem">1-Tap free delivery in &lt;60s using your work orders below, or unlock Pro ($199/mo).</div></div>
+      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N120/order?utm_source=gh-odoo-maintenance-mcp&amp;utm_medium=result_top_1tap" onsubmit="var r=document.getElementById('reqs'),ru=document.getElementById('rules');if(r)this.requests.value=(window.formatN120Requests?window.formatN120Requests(r.value):r.value);if(ru)this.rules.value=ru.value;try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N120/order?utm_source='+encodeURIComponent(us)+'&utm_medium=result_top_1tap';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta_click');" style="margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <input type="hidden" name="lang" value="en">
         <input type="hidden" name="consent" value="on">
         <div class="hp"><input type="hidden" name="website" value=""></div>
         <input type="hidden" name="requests" value="">
         <input type="hidden" name="rules" value="">
-        <button class="btn" type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;font-weight:800;min-height:44px">&#9889; 1-Tap Free 60s Report (No Email) &rarr;</button>
+        <button class="btn" type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;font-weight:800;min-height:44px">&#9889; 1-Tap Free 60s Report &rarr;</button>
+        <button class="btn btn-primary" type="submit" style="min-height:44px">Pay &amp; Start Pro &middot; $199/mo</button>
       </form> <button type="button" onclick="vaCopyResQuick(this)" style="background:#1e293b;color:#e2e8f0;border:1px solid #475569;font-weight:700;min-height:44px;padding:10px 14px;border-radius:8px;cursor:pointer">&#128203; Copy Result</button>
     </div>
 
@@ -205,8 +206,14 @@ function runTriage(silent) {
   document.getElementById('tbody').innerHTML = rows.join('');
   syncForm();
 }
+function formatN120Requests(raw) {
+  var txt = (raw || '').trim();
+  if (!txt || txt.indexOf('---') !== -1) return txt;
+  return txt.split(/\r?\n+/).map(function(s){ return s.trim(); }).filter(Boolean).join('\n---\n');
+}
+window.formatN120Requests = formatN120Requests;
 function syncForm() {
-  document.getElementById('f_requests').value = document.getElementById('reqs').value;
+  document.getElementById('f_requests').value = formatN120Requests(document.getElementById('reqs').value);
   document.getElementById('f_rules').value = document.getElementById('rules').value;
 }
 function shareLink() {
