@@ -1,5 +1,7 @@
 # odoo-maintenance-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-qordjr2037-ctrl-odoo-maintenance-mcp-af2522c9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-qordjr2037-ctrl-odoo-maintenance-mcp-af2522c9)
+
 [![Glama MCP Server](https://glama.ai/mcp/servers/@qordjr2037-ctrl/odoo-maintenance-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@qordjr2037-ctrl/odoo-maintenance-mcp)
 
 MCP (Model Context Protocol) server for **Odoo 17–20 Maintenance & Property Work Orders** (`maintenance.request` & `maintenance.equipment`).
