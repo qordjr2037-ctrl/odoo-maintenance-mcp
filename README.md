@@ -1,5 +1,8 @@
 # odoo-maintenance-mcp
 
+> **Free 5-Second Online Odoo Preventive Maintenance & Work-Order Triage Tool (No Signup):** [Try Free in Browser ->](https://qordjr2037-ctrl.github.io/odoo-maintenance-mcp/?utm_source=gh-readme) | Lightweight **Fiix / UpKeep / AppFolio alternative** for Odoo 17–20 property & facility teams: [Triage 5 Free Requests ($199/mo Pro) ->](https://4eok.185.8.106.224.sslip.io/h/N120?utm_source=gh-readme)
+
+
 [![Glama MCP Server](https://glama.ai/mcp/servers/@qordjr2037-ctrl/odoo-maintenance-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@qordjr2037-ctrl/odoo-maintenance-mcp)
 
 MCP (Model Context Protocol) server for **Odoo 17–20 Maintenance & Property Work Orders** (`maintenance.request` & `maintenance.equipment`).
