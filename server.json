@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/odoo-maintenance-mcp",
+  "title": "Odoo Maintenance & Work-Order MCP",
+  "description": "Triage maintenance requests, query or create Odoo 17-20 maintenance.request work orders via JSON-RPC, and build equipment QR breakdown links.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/odoo-maintenance-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "odoo-maintenance-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

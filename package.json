@@ -1,0 +1,41 @@
+{
+  "name": "odoo-maintenance-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Odoo 17-20 maintenance & property work orders: triage requests, query/create maintenance.request via JSON-RPC, and generate equipment QR report links.",
+  "mcpName": "io.github.qordjr2037-ctrl/odoo-maintenance-mcp",
+  "type": "module",
+  "bin": {
+    "odoo-maintenance-mcp": "bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/mcp.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "odoo",
+    "odoo-mcp",
+    "odoo-maintenance",
+    "cmms",
+    "property-management",
+    "work-order",
+    "equipment-maintenance"
+  ],
+  "author": "DeskWorks AI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/odoo-maintenance-mcp.git"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/N120?utm_source=npm&utm_medium=pkg&utm_campaign=odoo-maintenance-mcp",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
