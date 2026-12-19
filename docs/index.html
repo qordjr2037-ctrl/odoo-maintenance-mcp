@@ -78,7 +78,7 @@
       <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N120/order?utm_source=gh-odoo-maintenance-mcp&amp;utm_medium=top_express" onsubmit="var r=document.getElementById('reqs'),ru=document.getElementById('rules');if(r)this.requests.value=r.value;if(ru)this.rules.value=ru.value;try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N120/order?utm_source='+encodeURIComponent(us)+'&utm_medium=top_express';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta');" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <input type="hidden" name="lang" value="en">
         <input type="hidden" name="consent" value="on">
-        <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="hp"><input type="hidden" name="website" value=""></div>
         <input type="hidden" name="requests" value="CNC-Mill-04 | Spindle overheating 92C | 3.5h | Production Down&#10;Chiller-01 | Glycol pressure drop | 6h | Parts Missing">
         <input type="hidden" name="rules" value="P1 (Production Down): SLA 2h; P2 (Parts Missing): SLA 12h; P3: SLA 48h">
         <button class="btn" type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff">&#9889; Export Full SLA &amp; PM Report (1 Free · 5s)</button>
@@ -122,7 +122,7 @@ P3 (Preventive / Minor): SLA 48h, batch into next PM window</textarea>
       <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N120/order?utm_source=gh-odoo-maintenance-mcp&amp;utm_medium=result_top_1tap" onsubmit="var r=document.getElementById('reqs'),ru=document.getElementById('rules');if(r)this.requests.value=r.value;if(ru)this.rules.value=ru.value;try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N120/order?utm_source='+encodeURIComponent(us)+'&utm_medium=result_top_1tap';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta_click');" style="margin:0">
         <input type="hidden" name="lang" value="en">
         <input type="hidden" name="consent" value="on">
-        <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="hp"><input type="hidden" name="website" value=""></div>
         <input type="hidden" name="requests" value="">
         <input type="hidden" name="rules" value="">
         <button class="btn" type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;font-weight:800;min-height:44px">&#9889; 1-Tap Free 60s Report (No Email) &rarr;</button>
@@ -141,7 +141,7 @@ P3 (Preventive / Minor): SLA 48h, batch into next PM window</textarea>
       </div>
       <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N120/order" onsubmit="syncForm();try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N120/order?utm_source='+encodeURIComponent(us)+'&utm_medium=order_box';}catch(_){}beacon('cta');">
         <input type="hidden" name="lang" value="en">
-        <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="hp"><input type="hidden" name="website" value=""></div>
         <input type="hidden" name="requests" id="f_requests">
         <input type="hidden" name="rules" id="f_rules">
         <details style="margin:6px 0 8px">
@@ -296,7 +296,7 @@ function copyMdBadge() {
   <button type="button" class="va-m-free" onclick="var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
   <button type="button" class="va-m-shr" onclick="try{shareLink();}catch(_){}window.__vaBeacon&&window.__vaBeacon('share_link');">&#128279; #r=</button>
 </div>
-<script data-va-oneclick="v2">
+<script data-va-oneclick="v3">
 (function(){
   var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
   var DEFAULTS = {
@@ -408,6 +408,8 @@ function copyMdBadge() {
       e.stopImmediatePropagation();
       return false;
     }
+    var hps = (e && e.target && e.target.querySelectorAll) ? e.target.querySelectorAll('input[name="website"]') : [];
+    for (var hi = 0; hi < hps.length; hi++) hps[hi].value = '';
     vaPreSync();
     return true;
   }
