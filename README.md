@@ -1,8 +1,14 @@
 # odoo-maintenance-mcp
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/@qordjr2037-ctrl/odoo-maintenance-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@qordjr2037-ctrl/odoo-maintenance-mcp)
+
 MCP (Model Context Protocol) server for **Odoo 17–20 Maintenance & Property Work Orders** (`maintenance.request` & `maintenance.equipment`).
 
 Zero runtime dependencies. Works immediately offline for maintenance triage and equipment QR report links, and connects to any live Odoo 17–20 instance via JSON-RPC when credentials are provided.
+
+## One-Click Install (Claude Desktop `.mcpb`)
+
+Download [odoo-maintenance-mcp-1.0.1.mcpb](https://github.com/qordjr2037-ctrl/odoo-maintenance-mcp/releases/download/v1.0.1/odoo-maintenance-mcp-1.0.1.mcpb) and double-click to install in Claude Desktop.
 
 ## Tools
 

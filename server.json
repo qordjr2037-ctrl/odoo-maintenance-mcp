@@ -7,12 +7,20 @@
     "url": "https://github.com/qordjr2037-ctrl/odoo-maintenance-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "odoo-maintenance-mcp",
       "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/odoo-maintenance-mcp/releases/download/v1.0.1/odoo-maintenance-mcp-1.0.1.mcpb",
+      "fileSha256": "fe0c46a85c42381d8d826d28279405d2b46442b755ca730c284332bef9a9e47e",
       "transport": {
         "type": "stdio"
       }
