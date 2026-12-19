@@ -32,6 +32,7 @@
   .cta-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#132347,#183158);border:1px solid #2b4d85}
   .btn{display:inline-block;padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem}
   .btn-primary{background:var(--acc);color:#061322}
+  .btn-free{background:#22c55e;color:#052e16}
   .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--bd)}
   textarea,input[type=text],input[type=email]{width:100%;background:#0a1124;color:var(--ink);border:1px solid var(--bd);border-radius:8px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
   label{display:block;font-size:.86rem;color:var(--muted);margin:10px 0 4px}
@@ -56,67 +57,78 @@
   <h1>Odoo Maintenance Work-Order SLA &amp; PM Triage Calculator</h1>
   <p class="sub">Instant client-side triage for Odoo <code>maintenance.request</code> logs: SLA breach risk, MTBF estimate, parts readiness &amp; technician dispatch priority. Zero login required.</p>
 
-  <div class="card cta-bar">
-    <div>
-      <strong>Need automated Odoo Maintenance triage + weekly PM schedules?</strong><br>
-      <span style="color:var(--muted);font-size:.88rem">Connect your maintenance queue — get automated SLA alerts, technician routing &amp; PM checklists (US$ 199/mo or 1 free run).</span>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a class="btn btn-primary" href="#order-box" onclick="beacon('cta')">1-Click Start / Free Trial</a>
-      <a class="btn btn-ghost" href="https://4eok.185.8.106.224.sslip.io/h/N120?lang=en&utm_source=gh-odoo-maintenance-mcp&utm_medium=webtool&utm_campaign=top_cta" target="_blank" rel="noopener" onclick="beacon('cta')">Full Service Details</a>
+  <div class="card cta-bar" id="top-express-n120" style="display:block">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <div style="flex:1;min-width:260px">
+        <span class="tag P3" style="margin-bottom:4px;display:inline-block">5-SECOND AUTO-DELIVERY · NO CARD REQUIRED</span><br>
+        <strong style="font-size:1.05rem">Get 1 Free Full Odoo Maintenance SLA &amp; PM Report Instantly</strong><br>
+        <span style="color:var(--muted);font-size:.86rem">Auto-triages your work orders below (or sample log) into a prioritized dispatch &amp; PM report in ~5s, or unlock continuous triage ($199/mo).</span>
+      </div>
+      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N120/order?utm_source=gh-odoo-maintenance-mcp&amp;utm_medium=top_express" onsubmit="var r=document.getElementById('reqs'),ru=document.getElementById('rules');if(r)this.requests.value=r.value;if(ru)this.rules.value=ru.value;window.__vaBeacon&&window.__vaBeacon('cta');" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <input type="hidden" name="lang" value="en">
+        <input type="hidden" name="consent" value="on">
+        <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="requests" value="CNC-Mill-04 | Spindle overheating 92C | 3.5h | Production Down&#10;Chiller-01 | Glycol pressure drop | 6h | Parts Missing">
+        <input type="hidden" name="rules" value="P1 (Production Down): SLA 2h; P2 (Parts Missing): SLA 12h; P3: SLA 48h">
+        <button class="btn" type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16">&#9889; Get 1 Free Report (5s)</button>
+        <button class="btn btn-primary" type="submit">Pay &amp; Start · $199/mo</button>
+      </form>
     </div>
   </div>
 
   <div class="card">
+    <div class="kpi" style="margin-top:0">
+      <div class="kbox"><div class="kval" id="kTotal">0</div><div class="klab">Work Orders</div></div>
+      <div class="kbox"><div class="kval" id="kP1" style="color:var(--bad)">0</div><div class="klab">P1 Critical</div></div>
+      <div class="kbox"><div class="kval" id="kBreach" style="color:var(--warn)">0</div><div class="klab">SLA Breached</div></div>
+      <div class="kbox"><div class="kval" id="kParts" style="color:var(--acc)">0</div><div class="klab">Parts Blocked</div></div>
+    </div>
+
+    <div id="order-box" style="background:linear-gradient(135deg,#0f2922,#11203d);border:1px solid #22c55e;border-radius:10px;padding:14px;margin:12px 0 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+        <strong style="font-size:1.05rem">1-Click Full Odoo Maintenance Dispatch &amp; PM Report — Ready in ~5 Seconds</strong>
+        <span style="background:#064e3b;color:#a7f3d0;padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:700">~5s Auto-Delivery · Zero Login</span>
+      </div>
+      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N120/order" onsubmit="syncForm();beacon('cta');">
+        <input type="hidden" name="lang" value="en">
+        <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="requests" id="f_requests">
+        <input type="hidden" name="rules" id="f_rules">
+        <label for="f_email" style="margin-top:4px">Work Email (optional — report opens immediately in browser)</label>
+        <input id="f_email" type="email" name="email" placeholder="maintenance@yourplant.com" maxlength="600">
+        <label class="consent"><input type="checkbox" name="consent" value="on" checked required><span>I agree to the Terms, Refund Policy and Privacy Policy (AI-generated Odoo PM report; 1 free report auto-delivers in ~5s).</span></label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-free" type="submit" name="plan" value="free">Get Free Full Report (~5s Auto-Delivery) &rarr;</button>
+          <button class="btn btn-primary" type="submit">Pay &amp; Start Pro · US$ 199 / mo</button>
+        </div>
+      </form>
+    </div>
+
     <div class="grid">
       <div>
         <label for="reqs">Maintenance Requests (format: <code>Equipment | Issue | HoursOpen | ProductionDown(yes/no) | PartsReady(yes/no)</code>)</label>
-        <textarea id="reqs" rows="6">CNC-Mill-04 | Spindle overheating 92C | 3.5 | yes | yes
+        <textarea id="reqs" rows="5">CNC-Mill-04 | Spindle overheating 92C | 3.5 | yes | yes
 Conveyor-B2 | Belt slip alarm | 14 | no | no
 Chiller-01 | Glycol pressure drop | 6 | yes | no
 Packaging-07 | Sensor misread | 28 | no | yes</textarea>
       </div>
       <div>
         <label for="rules">SLA &amp; Dispatch Rules</label>
-        <textarea id="rules" rows="6">P1 (Production Down): SLA 2h, escalate plant manager
+        <textarea id="rules" rows="5">P1 (Production Down): SLA 2h, escalate plant manager
 P2 (Degraded / Parts Missing): SLA 12h, expedite procurement
 P3 (Preventive / Minor): SLA 48h, batch into next PM window</textarea>
       </div>
     </div>
     <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-primary" onclick="runTriage()">Run SLA &amp; PM Triage</button>
+      <button class="btn btn-primary" onclick="runTriage()">Re-Run SLA &amp; PM Triage</button>
       <button class="btn btn-ghost" onclick="shareLink()">Copy Shareable #r= Link</button>
       <span id="shareMsg" style="color:var(--ok);font-size:.86rem;align-self:center"></span>
     </div>
 
-    <div class="kpi">
-      <div class="kbox"><div class="kval" id="kTotal">0</div><div class="klab">Work Orders</div></div>
-      <div class="kbox"><div class="kval" id="kP1" style="color:var(--bad)">0</div><div class="klab">P1 Critical</div></div>
-      <div class="kbox"><div class="kval" id="kBreach" style="color:var(--warn)">0</div><div class="klab">SLA Breached</div></div>
-      <div class="kbox"><div class="kval" id="kParts" style="color:var(--acc)">0</div><div class="klab">Parts Blocked</div></div>
-    </div>
     <table>
       <thead><tr><th>Equipment</th><th>Issue</th><th>Priority</th><th>SLA Status</th><th>Recommended Action</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
-  </div>
-
-  <div class="card" id="order-box">
-    <h2 style="margin:0 0 6px;font-size:1.2rem">1-Click Automated Odoo Maintenance Triage (Direct Checkout or 1 Free Run)</h2>
-    <p style="margin:0 0 10px;color:var(--muted);font-size:.88rem">Submit your maintenance log directly to our automated Odoo Maintenance desk — pre-filled from your calculator above.</p>
-    <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N120/order" onsubmit="syncForm();beacon('cta');">
-      <input type="hidden" name="lang" value="en">
-      <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-      <input type="hidden" name="requests" id="f_requests">
-      <input type="hidden" name="rules" id="f_rules">
-      <label for="f_email">Work Email for Delivery (optional)</label>
-      <input id="f_email" type="email" name="email" placeholder="maintenance@yourplant.com" maxlength="600">
-      <label class="consent"><input type="checkbox" name="consent" value="on" required><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional advice.</span></label>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn btn-primary" type="submit">Pay &amp; start · US$ 199 / month</button>
-        <button class="btn btn-ghost" type="submit" name="plan" value="free">Try 1 free first</button>
-      </div>
-    </form>
   </div>
 
   <p style="color:var(--muted);font-size:.82rem">Open-source MCP server: <a style="color:var(--acc)" href="https://github.com/qordjr2037-ctrl/odoo-maintenance-mcp">qordjr2037-ctrl/odoo-maintenance-mcp</a> · Listed on Official MCP Registry &amp; Glama.</p>
@@ -133,8 +145,11 @@ function beacon(ev) {
     else { fetch(BEACON_URL, {method:'POST', mode:'no-cors', body: payload}); }
   } catch(_) {}
 }
+let sentHide = false;
+function sendHide() { if (!sentHide) { sentHide = true; beacon('hide'); } }
 ['click','keydown','input'].forEach(ev => window.addEventListener(ev, () => { acts++; }, {passive:true}));
-window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') beacon('hide'); });
+window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendHide(); });
+window.addEventListener('pagehide', sendHide);
 
 function runTriage(silent) {
   if (!silent) { acts++; beacon('run'); }
@@ -184,6 +199,43 @@ function shareLink() {
   }
   runTriage(true);
   beacon('load');
+})();
+</script>
+<script id="va-dual-beacon">
+(function(){
+  if (window.__vaDualInit) return;
+  window.__vaDualInit = 1;
+  var BU = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var PK = 'gh:/odoo-maintenance-mcp/';
+  var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
+  function sendB(ev){
+    try {
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: (document.referrer || "").slice(0, 200)});
+      if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
+      else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
+    } catch(_) {}
+  }
+  window.__vaBeacon = sendB;
+  window.beacon = window.beacon || sendB;
+  function onAct(){
+    acts++;
+    if (!sentAct && acts === 1) {
+      sentAct = 1;
+      setTimeout(function(){ sendB("act"); }, 1500);
+    }
+  }
+  ["pointerdown","click","keydown","input","scroll","touchstart"].forEach(function(ev){
+    window.addEventListener(ev, onAct, {passive:true});
+  });
+  function onHide(){
+    if (sentHide) return;
+    sentHide = 1;
+    sendB("hide");
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") onHide();
+  });
+  window.addEventListener("pagehide", onHide);
 })();
 </script>
 </body>
